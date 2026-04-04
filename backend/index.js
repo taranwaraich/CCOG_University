@@ -25,7 +25,7 @@ connectCloudinary();
 app.use("/api/webhooks", stripeWebhookRoutes);
 app.use(
   cors({
-    origin: "http://localhost:8080", // frontend url
+    origin: process.env.CLIENT_URL, // frontend url
     credentials: true,
   }),
 );
