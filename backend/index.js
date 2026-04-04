@@ -25,12 +25,28 @@ connectCloudinary();
 app.use("/api/webhooks", stripeWebhookRoutes);
 
 
+const allowedOrigin = process.env.CLIENT_URL || "https://ccog-frontend.vercel.app";
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL || "https://ccog-frontend.vercel.app",
+    origin: function (origin, callback) {
+      if (!origin) return callback(null, true);
+
+      if (origin === allowedOrigin) {
+        return callback(null, true);
+      }
+
+      return callback(new Error(`CORS blocked for origin: ${origin}`));
+    },
     credentials: true,
-  }),
+    methods: ["GET", "POST", "PUT", "PATCH", "DELETE", "OPTIONS"],
+    allowedHeaders: ["Content-Type", "Authorization"],
+  })
 );
+app.options("*", cors());
+
+
+
 
 app.use(helmet());
 app.use(morgan("dev"));
