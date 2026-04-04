@@ -23,9 +23,11 @@ const app = express();
 connectDB();
 connectCloudinary();
 app.use("/api/webhooks", stripeWebhookRoutes);
+
+
 app.use(
   cors({
-    origin: process.env.CLIENT_URL, // frontend url
+    origin: process.env.CLIENT_URL || "https://ccog-frontend.vercel.app",
     credentials: true,
   }),
 );
